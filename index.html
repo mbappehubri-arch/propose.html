@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smoothieee 💖</title>
+
+<style>
+body{
+margin:0;height:100vh;
+background:url("https://images.unsplash.com/photo-1519681393784-d120267933ba") center/cover;
+font-family:'Segoe UI',Arial,sans-serif;
+overflow:hidden;
+transition:background-image .6s ease;
+}
+
+.page{display:none;height:100%;padding:20px;box-sizing:border-box}
+.page.active{display:flex;flex-direction:column;justify-content:center;align-items:center}
+
+h1{
+font-size:3em;font-weight:900;letter-spacing:4px;
+color:#fff;text-shadow:0 0 15px hotpink,2px 2px 6px black;
+}
+
+p{
+font-size:1.6em;
+background:rgba(0,0,0,.45);
+backdrop-filter:blur(10px);
+padding:25px;border-radius:25px;
+text-align:center;color:white;line-height:1.6;min-height:160px;
+}
+
+button{
+margin-top:20px;padding:14px 30px;border:none;border-radius:30px;
+background:#ff4fa2;color:white;font-size:18px;box-shadow:0 0 15px pink;
+}
+
+/* kiss rain */
+.kiss{position:fixed;font-size:26px;animation:kissFloat 6s linear forwards;pointer-events:none}
+@keyframes kissFloat{100%{opacity:0;transform:translateY(-200px) scale(1.3)}}
+
+/* love burst */
+.loveBurst{
+position:fixed;left:50%;top:50%;
+transform:translate(-50%,-50%);
+font-size:26px;pointer-events:none;
+animation:burst 1.2s ease-out forwards;
+}
+@keyframes burst{
+0%{opacity:1;transform:translate(-50%,-50%) scale(.5)}
+100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.4)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="page active" id="p1">
+<h1>SMOOTHIEEE ❤️</h1>
+<p id="t1"></p>
+<button onclick="next()">Next ➡️</button>
+</div>
+
+<div class="page" id="p2"><p id="t2"></p><button onclick="next()">Next ➡️</button></div>
+<div class="page" id="p3"><p id="t3"></p><button onclick="next()">Next ➡️</button></div>
+<div class="page" id="p4"><p id="t4"></p><button onclick="next()">Next ➡️</button></div>
+<div class="page" id="p5"><p id="t5"></p><button onclick="next()">Next ➡️</button></div>
+
+<!-- PROPOSAL -->
+<div class="page" id="p6">
+<p>
+So here I am…<br><br>
+Not with flowers.<br>
+Not with rings.<br><br>
+But with my heart ❤️<br><br>
+<b>Smoothieee… will you be mine? 🥺💖</b>
+</p>
+
+<button onclick="yes()">YES ❤️</button>
+<button id="no">NO 😈</button>
+</div>
+
+<!-- YES PAGE -->
+<div class="page" id="p7">
+<p>
+Mujhe pata tha tum YES hi dabaaogi 😌💖<br><br>
+From today… you’re officially my favorite person.<br><br>
+Happy Proposal Day, Smoothieee 💍🫂<br><br>
+PS: Ab hug mandatory hai 😏❤️
+</p>
+</div>
+
+<script>
+let i=1;
+
+/* wallpapers */
+const bg=[
+"https://images.unsplash.com/photo-1519681393784-d120267933ba",
+"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee",
+"https://images.unsplash.com/photo-1501785888041-af3ef285b470",
+"https://images.unsplash.com/photo-1470770903676-69b98201ea1c",
+"https://images.unsplash.com/photo-1499346030926-9a72daac6c63",
+"https://images.unsplash.com/photo-1502082553048-f009c37129b9",
+"https://images.unsplash.com/photo-1500534314209-a25ddb2bd429"
+];
+
+const text=[
+"Hey Smoothieee… 🥺\nClose your eyes for a second…\nI want to say something from my heart.",
+"You know what I like about you?\n\nYour smile.\nYour voice.\nThe way you exist.",
+"I didn’t plan to fall for you…\n\nIt just happened.\nSlowly.\nQuietly.\nCompletely.",
+"If loving you was a crime…\nI’d happily serve life sentence 😌",
+"I don’t promise perfection…\nBut I promise loyalty.\n\nYou’re my comfort zone."
+];
+
+function typeText(id,str){
+let j=0,el=document.getElementById(id);el.innerHTML="";
+let t=setInterval(()=>{el.innerHTML+=str.charAt(j);j++;if(j>=str.length)clearInterval(t)},45);
+}
+
+/* love burst */
+function loveBurst(){
+for(let a=0;a<12;a++){
+let h=document.createElement("div");
+h.className="loveBurst";
+h.innerHTML=["❤️","💖","💋","💕"][Math.floor(Math.random()*4)];
+h.style.setProperty("--x",(Math.random()*300-150)+"px");
+h.style.setProperty("--y",(Math.random()*300-150)+"px");
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),1200);
+}
+}
+
+function next(){
+loveBurst();
+document.getElementById("p"+i).classList.remove("active");
+i++;
+document.getElementById("p"+i).classList.add("active");
+document.body.style.backgroundImage=`url(${bg[i-1]})`;
+if(i<=5) typeText("t"+i,text[i-1]);
+}
+
+/* YES */
+function yes(){
+document.getElementById("p6").classList.remove("active");
+document.getElementById("p7").classList.add("active");
+}
+
+/* NO runs away */
+const no=document.getElementById("no");
+no.addEventListener("mouseover",moveNo);
+no.addEventListener("touchstart",moveNo);
+function moveNo(){
+no.style.position="absolute";
+no.style.left=Math.random()*70+"%";
+no.style.top=Math.random()*70+"%";
+}
+
+/* first page */
+typeText("t1",text[0]);
+
+/* kiss rain everywhere */
+setInterval(()=>{
+let k=document.createElement("div");
+k.className="kiss";
+k.innerHTML=["💋","😘","❤️","💖"][Math.floor(Math.random()*4)];
+k.style.left=Math.random()*100+"vw";
+k.style.top=Math.random()*100+"vh";
+document.body.appendChild(k);
+setTimeout(()=>k.remove(),6000);
+},400);
+</script>
+
+</body>
+  </html>
